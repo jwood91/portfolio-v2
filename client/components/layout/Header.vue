@@ -1,3 +1,16 @@
+<script setup>
+import { ref } from 'vue'
+
+const isOpen = ref(false)
+
+const toggleMenu = () => {
+  isOpen.value = !isOpen.value
+}
+
+const closeMenu = () => {
+  isOpen.value = false
+}
+</script>
 <!-- components/AppHeader.vue -->
 <template>
   <header class="site-header">
@@ -27,19 +40,7 @@
   </header>
 </template>
 
-<script setup>
-import { ref } from 'vue'
 
-const isOpen = ref(false)
-
-const toggleMenu = () => {
-  isOpen.value = !isOpen.value
-}
-
-const closeMenu = () => {
-  isOpen.value = false
-}
-</script>
 
 <style scoped>
 .site-header {

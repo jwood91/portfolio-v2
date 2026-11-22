@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "nuxt build",
-    "dev": "nuxt dev",
+    "dev": "nuxt dev --host 0.0.0.0",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare"
@@ -12,7 +12,9 @@
     "@nuxt/devtools": "latest",
     "@nuxtjs/tailwindcss": "^6.10.1",
     "@types/node": "^22.12.0",
-    "nuxt": "^4.5.1"
+    "nuxt": "^4.5.1",
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.3.14"
   },
   "optionalDependencies": {
     "@rollup/rollup-linux-x64-gnu": "4.8.0"
