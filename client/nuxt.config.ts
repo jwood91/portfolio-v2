@@ -6,7 +6,7 @@ export default defineNuxtConfig({
    '@nuxt/ui'
   ],
   css: [
-    '@/assets/css/tailwind.css'
+    '@/assets/css/main.css'
   ],
 
   components: [

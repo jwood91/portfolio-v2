@@ -32,9 +32,10 @@ const closeMenu = () => {
 
       <!-- Navigation Menu -->
       <nav class="nav-menu" :class="{ 'is-open': isOpen }">
-        <NuxtLink to="/about" @click="closeMenu">About</NuxtLink>
-        <NuxtLink to="/services" @click="closeMenu">Services</NuxtLink>
-        <NuxtLink to="/contact" @click="closeMenu">Contact</NuxtLink>
+        <NuxtLink to="#about" @click="closeMenu">About</NuxtLink>
+        <NuxtLink to="#skills" @click="closeMenu">Skills</NuxtLink>
+        <NuxtLink to="#projects" @click="closeMenu">Projects</NuxtLink>
+        <NuxtLink to="#contact" @click="closeMenu">Contact</NuxtLink>
       </nav>
     </div>
   </header>
