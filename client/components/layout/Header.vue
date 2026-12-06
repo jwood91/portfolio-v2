@@ -15,7 +15,7 @@ const closeMenu = () => {
 <template>
   <header class="site-header">
     <div class="header-container">
-      <NuxtLink to="/" class="logo" @click="closeMenu">My App</NuxtLink>
+      <NuxtLink to="/" class="logo" @click="closeMenu">Joe Wood</NuxtLink>
 
       <!-- Hamburger Button (Visible only on mobile via CSS) -->
       <button 

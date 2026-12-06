@@ -6,6 +6,7 @@
     <AboutSection/>
     <SkillsSection/>
     <ProjectSection/>
+    <ContactSection/>
   </div>  
 </template>
 <style scoped>
