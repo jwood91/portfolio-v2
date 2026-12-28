@@ -9,6 +9,17 @@ export default defineNuxtConfig({
     '@/assets/css/main.css'
   ],
 
+  icon: {
+    clientBundle: {
+      // Bundle the icons we use so they are in the server-rendered HTML.
+      // @nuxt/icon cannot fetch them during SSR here, so they would pop in after hydration.
+      // data/ is listed because the scanner skips .ts files by default.
+      scan: {
+        globInclude: ['**/*.vue', 'data/**/*.ts'],
+      },
+    },
+  },
+
   components: [
   {
     path: '~/components',

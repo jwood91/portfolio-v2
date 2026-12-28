@@ -32,7 +32,7 @@ export const technologies: Technology[] = [
       order: 1,
     },
     {
-      name: 'Javascript',
+      name: 'JavaScript',
       slug: 'javascript',
       category: 'language',
       icon: 'devicon:javascript',
@@ -87,7 +87,7 @@ export const technologies: Technology[] = [
       order: 2,
     },
     {
-      name: 'Wordpress',
+      name: 'WordPress',
       slug: 'wordpress',
       category: 'framework',
       icon: 'devicon:wordpress',
@@ -96,7 +96,7 @@ export const technologies: Technology[] = [
       order: 2,
     },
     {
-      name: 'IntertiaJs',
+      name: 'Inertia.js',
       slug: 'inertiajs',
       category: 'framework',
       icon: 'devicon:inertiajs',
@@ -132,7 +132,7 @@ export const technologies: Technology[] = [
       order: 1,
     },
      {
-      name: 'Github',
+      name: 'GitHub',
       slug: 'github',
       category: 'cloud',
       icon: 'devicon:github',
@@ -177,6 +177,15 @@ export const technologies: Technology[] = [
       order: 2,
     },
     {
+      name: 'Claude Code',
+      slug: 'claude-code',
+      category: 'tool',
+      icon: 'devicon:claudecode',
+      color: '#d97757',
+      proficiency: 'advanced',
+      order: 2,
+    },
+    {
       name: 'Postman',
       slug: 'postman',
       category: 'tool',
@@ -216,7 +225,7 @@ export const technologies: Technology[] = [
       name: 'Linux',
       slug: 'linux',
       category: 'other',
-      icon: 'devicon:linux',
+      icon: 'simple-icons:linux',
       color: '#facc15',
       proficiency: 'advanced',
       order: 1,

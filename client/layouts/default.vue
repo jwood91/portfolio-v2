@@ -11,7 +11,7 @@
     </main>
 
     <footer class="site-footer">
-      <p>&copy; 2026 My App. All rights reserved.</p>
+      <p>&copy; 2026 Joe Wood. All rights reserved.</p>
     </footer>
   </div>
 </template>

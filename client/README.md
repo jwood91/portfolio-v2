@@ -70,8 +70,8 @@ If not running linux, decide whether to work with docker here or on the local ma
 
 Do not locally install the node_modules locally. If you need to add a module, add it to the section of the package.json you need, clear the volumes the the comand listed below this and then rebuild the container.
 
-# Clear All Docker Volumes:
-docker volume rm $(docker volume ls -q)
+# Remove This Project's Containers and Volumes:
+docker-compose down -v
 
 # Rebuild container
 docker-compose build --no-cache

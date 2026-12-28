@@ -54,12 +54,12 @@ export const projects: Project[] = [
     title: 'Portfolio Website',
     slug: 'service-mesh-observability',
     shortDescription:
-      'This Portfolio Website.',
+      'My personal portfolio, built with Nuxt, Vue and TypeScript. It has reusable components, content driven by typed data files, and live repository stats from the GitHub API.',
     thumbnailUrl:
       'https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?auto=format&fit=crop&w=1200&q=80',
     technologySlugs: [ 'nuxt', 'vue', 'typescript'],
     links: [
-      { label: 'Github Repository', url: 'https://github.com/jwood91/portfolio-v2', type: 'github' },
+      { label: 'GitHub Repository', url: 'https://github.com/jwood91/portfolio-v2', type: 'github' },
     ],
     startDate: '2026-01-01',
     endDate: null,

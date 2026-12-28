@@ -1,8 +1,8 @@
 <script setup lang="ts">
     interface SocialLink {
-    name: string
-    icon: string
-    url: string
+        name: string
+        icon: string
+        url: string
     }
 
     const socialLinks: SocialLink[] = [
@@ -17,7 +17,7 @@
             url: 'https://www.linkedin.com/in/joe-wood-980443211/'
         },
         {
-            name: 'Github',
+            name: 'GitHub',
             icon: 'mdi-github',
             url: 'https://github.com/jwood91'
         }

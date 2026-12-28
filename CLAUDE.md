@@ -1,0 +1,39 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Overview
+
+Single-page developer portfolio built with Nuxt 4, Nuxt UI 4, Tailwind CSS 4 and strict TypeScript. The whole app is in `client/`; the repo root only holds the Docker Compose setup.
+
+## Commands
+
+Development runs in Docker. Do not run `npm install` on a macOS/Windows host: esbuild and other native packages need their Linux builds inside the container. An empty `client/node_modules` on the host is expected (it is the mount point for the container's volume).
+
+From the repo root:
+
+```bash
+docker compose up -d                                # dev server on http://localhost:3000
+docker compose logs -f frontend                     # server and type-check output
+docker compose exec frontend npm run build          # production build
+docker compose exec frontend npx nuxt typecheck     # type check only
+```
+
+To add or change a dependency, edit `client/package.json`, then recreate the `node_modules` volume and rebuild:
+
+```bash
+docker compose down -v
+docker compose build --no-cache
+docker compose up -d
+```
+
+There is no test runner or linter. Type checking is the only automated check, and `typeCheck: true` in `nuxt.config.ts` also runs it during dev and build.
+
+## Architecture
+
+- **Page composition**: `pages/index.vue` stacks the components in `components/sections/`. Each one follows `Section` (with an `id`) > `Container` > `ScrollReveal` > content. The header in `components/layout/Header.vue` navigates by hash links to those ids, so adding or renaming a section means updating both.
+- **Component names**: components are auto-imported with `pathPrefix: false`, so the name is the filename alone (`components/ui/Card.vue` is `<Card>`, not `<UiCard>`) and filenames must be unique across folders. The `U` prefix (`<UButton>`, `<UCarousel>`) means Nuxt UI, which is separate from the local `<Button>` and `<Carousel>`.
+- **Content is data**: projects, work experience and skills are typed arrays in `data/projects.ts`, `data/experience.ts` and `data/technologies.ts`, kept separate from the markup so a CMS can replace them later; edit those rather than the section markup. `technologySlugs` must match `slug` values in `technologies.ts`, because `ProjectSection` and `ExperienceSection` silently drop unknown slugs. The hero's `Carousel.vue` has its own separate hardcoded tech list.
+- **GitHub stats**: `ProjectCard` takes a project's first link of type `github` and loads its stats in the browser through `composables/useGithubRepoStats.ts`, which caches for 15 minutes in memory, dedupes in-flight requests and returns `null` on any failure. It reads `runtimeConfig.public.githubToken`, but that key is not defined in `nuxt.config.ts`, so requests are unauthenticated. Anything under `runtimeConfig.public` is sent to the browser, so a real token would need a server route instead.
+- **Styling**: Tailwind 4 is configured in CSS, with no `tailwind.config`. Design tokens (`space-*`, `nebula-purple`, `star-white`, `shadow-glow-*`) are in the `@theme` block of `assets/css/main.css`, next to the shared `.glass` and `.text-gradient` classes. The site is dark-only.
+- **Icons**: use Iconify names through `<Icon>` or `<UIcon>`. Technology icons use the `devicon:` set, and general UI icons use `mdi:`. `icon.clientBundle.scan` in `nuxt.config.ts` bundles the icons it finds in `.vue` files and `data/`, which is what gets them into the server-rendered HTML. For that to work, the icon's set must be installed as `@iconify-json/<set>`. The bundle limit is 256KB and going over it breaks the build, so avoid very detailed icons (`devicon:linux` alone is 191KB).

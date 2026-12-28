@@ -145,7 +145,7 @@ watch(githubRepoPath, loadStats)
 </script>
 
 <template>
-  <Card class="group flex h-full flex-col overflow-hidden">
+  <Card class="group hover:shadow-glow-subtle flex h-full flex-col overflow-hidden">
     <!-- Project thumbnail -->
     <img
       :src="props.thumbnailUrl"

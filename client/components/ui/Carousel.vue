@@ -15,24 +15,26 @@ const techStack = [
 </script>
 
 <template>
-    <div class="w-full bg-default py-4 sm:py-6 px-4 z-10 shrink-0 border-t border-gray-800">
-        <div class="w-full max-w-4xl mx-auto">
+    <div class="w-full bg-space-deep py-4 sm:py-6 z-10 shrink-0 border-t border-star-gray/10 shadow-glow-subtle">
+        <div class="w-full">
             <UCarousel
                 v-slot="{ item }"
                 :items="techStack"
                 loop
                 :auto-scroll="{ speed: 0.7, stopOnInteraction: true}"
                 :ui="{
+                    // Padding gives the hover glow room, as the viewport clips its overflow
+                    viewport: 'py-4 -my-4 sm:py-6 sm:-my-6',
                     container: 'ms-0',
                     item: 'basis-1/3 sm:basis-1/5 md:basis-1/8 px-2 sm:px-3 justify-center'
                 }"
             >
-            <div class="group flex flex-col items-center justify-center p-2 sm:p-4 w-full h-20 sm:h-24 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 cursor-pointer shadow-sm hover:shadow-md hover:border-primary-500 transition-all duration-300 ease-out">
+            <div class="group flex flex-col items-center justify-center p-2 sm:p-4 w-full h-20 sm:h-24 rounded-xl border border-star-gray/10 bg-space-void cursor-pointer hover:shadow-glow-purple transition-all duration-300 ease-out">
               <UIcon 
                 :name="item.icon" 
-                :class="['w-8 h-8 sm:w-10 sm:h-10 transition-all duration-300 ease-out group-hover:scale-125 group-hover:-translate-y-1 group-hover:rotate-6', item.color, 'text-gray-400']" 
+                :class="['w-8 h-8 sm:w-10 sm:h-10 transition-all duration-300 ease-out group-hover:scale-125 group-hover:-translate-y-1 group-hover:rotate-6', item.color, 'text-star-gray']" 
               />
-              <span class="text-[10px] sm:text-xs font-medium mt-1 sm:mt-2 text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-gray-100 transition-colors duration-200">{{ item.name }}</span>
+              <span class="text-[10px] sm:text-xs font-medium mt-1 sm:mt-2 text-star-gray group-hover:text-star-white transition-colors duration-200">{{ item.name }}</span>
             </div>
           </UCarousel>
         </div>

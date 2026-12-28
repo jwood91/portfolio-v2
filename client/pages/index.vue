@@ -4,6 +4,7 @@
   <div> 
     <HeroSection/>
     <AboutSection/>
+    <ExperienceSection/>
     <SkillsSection/>
     <ProjectSection/>
     <ContactSection/>
