@@ -1,7 +1,17 @@
-<script setup>
-import { ref } from 'vue'
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+
+// Each id matches the id of a section on the home page.
+const navLinks = [
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+]
 
 const isOpen = ref(false)
+const isScrolled = ref(false)
+const activeId = ref('')
 
 const toggleMenu = () => {
   isOpen.value = !isOpen.value
@@ -10,132 +20,81 @@ const toggleMenu = () => {
 const closeMenu = () => {
   isOpen.value = false
 }
-</script>
-<!-- components/AppHeader.vue -->
-<template>
-  <header class="site-header">
-    <div class="header-container">
-      <NuxtLink to="/" class="logo" @click="closeMenu">Joe Wood</NuxtLink>
 
-      <!-- Hamburger Button (Visible only on mobile via CSS) -->
-      <button 
-        class="hamburger" 
-        :class="{ 'is-active': isOpen }" 
-        @click="toggleMenu"
+const updateOnScroll = () => {
+  isScrolled.value = window.scrollY > 0
+
+  // The active section is the last one whose top has passed the middle of the screen.
+  const passed = [...navLinks.map((link) => link.id), 'contact'].filter((id) => {
+    const section = document.getElementById(id)
+    return section && section.getBoundingClientRect().top <= window.innerHeight / 2
+  })
+  activeId.value = passed.at(-1) ?? ''
+}
+
+onMounted(() => {
+  updateOnScroll()
+  window.addEventListener('scroll', updateOnScroll, { passive: true })
+})
+
+onBeforeUnmount(() => window.removeEventListener('scroll', updateOnScroll))
+</script>
+
+<template>
+  <!-- h-16 matches scroll-padding-top in main.css and the hero height in HeroSection.vue -->
+  <!-- Solid while the mobile menu is open, so the menu and header read as one panel -->
+  <header
+    class="border-star-gray/10 sticky top-0 z-100 h-16 border-b transition-colors duration-300"
+    :class="isScrolled && !isOpen ? 'bg-space-deep/60 backdrop-blur-lg' : 'bg-space-deep'"
+    @keydown.esc="closeMenu"
+  >
+    <Container class="flex h-full items-center justify-between">
+      <NuxtLink to="/" class="text-star-white text-xl font-bold" @click="closeMenu">
+        Joe Wood
+      </NuxtLink>
+
+      <button
+        type="button"
+        class="-mr-2 flex h-11 w-11 cursor-pointer flex-col items-center justify-center gap-1.5 md:hidden"
         aria-label="Toggle menu"
+        aria-controls="site-nav"
         :aria-expanded="isOpen"
+        @click="toggleMenu"
       >
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
+        <span
+          class="bg-star-white h-0.5 w-6 transition duration-300"
+          :class="{ 'translate-y-2 rotate-45': isOpen }"
+        />
+        <span
+          class="bg-star-white h-0.5 w-6 transition duration-300"
+          :class="{ 'opacity-0': isOpen }"
+        />
+        <span
+          class="bg-star-white h-0.5 w-6 transition duration-300"
+          :class="{ '-translate-y-2 -rotate-45': isOpen }"
+        />
       </button>
 
-      <!-- Navigation Menu -->
-      <nav class="nav-menu" :class="{ 'is-open': isOpen }">
-        <NuxtLink to="#about" @click="closeMenu">About</NuxtLink>
-        <NuxtLink to="#experience" @click="closeMenu">Experience</NuxtLink>
-        <NuxtLink to="#skills" @click="closeMenu">Skills</NuxtLink>
-        <NuxtLink to="#projects" @click="closeMenu">Projects</NuxtLink>
-        <NuxtLink to="#contact" @click="closeMenu">Contact</NuxtLink>
+      <nav
+        id="site-nav"
+        class="bg-space-deep border-star-gray/10 absolute inset-x-0 top-full flex-col items-start gap-5 border-b px-4 py-6 sm:px-6 md:static md:flex md:flex-row md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0"
+        :class="isOpen ? 'flex' : 'hidden'"
+      >
+        <a
+          v-for="link in navLinks"
+          :key="link.id"
+          :href="`#${link.id}`"
+          class="text-star-gray hover:text-star-white aria-[current]:text-star-white after:bg-gradient-aurora relative py-1 transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:transition-transform after:duration-200 hover:after:scale-x-100 aria-[current]:after:scale-x-100"
+          :aria-current="activeId === link.id ? 'location' : undefined"
+          @click="closeMenu"
+        >
+          {{ link.label }}
+        </a>
+
+        <Button tag="a" href="#contact" variant="secondary" size="sm" @click="closeMenu">
+          Get in Touch
+        </Button>
       </nav>
-    </div>
+    </Container>
   </header>
 </template>
-
-
-
-<style scoped>
-.site-header {
-  background: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.header-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 1rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-weight: bold;
-  text-decoration: none;
-  color: #111827;
-}
-
-/* Hamburger Icon Styling */
-.hamburger {
-  display: none; /* Hidden on desktop */
-  flex-direction: column;
-  gap: 6px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 4px;
-}
-
-.bar {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background-color: #111827;
-  transition: transform 0.3s, opacity 0.3s;
-}
-
-/* Hamburger Transform to 'X' when open */
-.hamburger.is-active .bar:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
-}
-.hamburger.is-active .bar:nth-child(2) {
-  opacity: 0;
-}
-.hamburger.is-active .bar:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg);
-}
-
-/* Desktop Navigation */
-.nav-menu {
-  display: flex;
-  gap: 1.5rem;
-}
-
-.nav-menu a {
-  text-decoration: none;
-  color: #4b5563;
-}
-
-.nav-menu .router-link-active {
-  color: #2563eb;
-  font-weight: 600;
-}
-
-/* Mobile Responsive Styles */
-@media (max-width: 768px) {
-  .hamburger {
-    display: flex;
-  }
-
-  .nav-menu {
-    display: none; /* Hide default menu */
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    background: #ffffff;
-    border-bottom: 1px solid #e5e7eb;
-    flex-direction: column;
-    padding: 1rem;
-    gap: 1rem;
-    box-sizing: border-box;
-  }
-
-  .nav-menu.is-open {
-    display: flex; /* Show dropdown when open */
-  }
-}
-</style>

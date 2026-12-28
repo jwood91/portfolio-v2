@@ -31,7 +31,7 @@ onMounted(() => { isReady.value = true })
   /* Drop the default Section padding so the carousel meets the bottom edge */
   padding-block: 0;
   /* Fill the viewport below the sticky header; svh excludes mobile browser toolbars */
-  min-height: calc(100svh - 57px);
+  min-height: calc(100svh - 4rem);
   background-image: 
     linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
     url('~/assets/images/coding-image.png');
@@ -45,12 +45,5 @@ onMounted(() => { isReady.value = true })
   font-size: clamp(20px, 5vw, 40px);
   white-space: pre-line;
   line-height: 1.3;
-}
-
-@media (max-width: 768px) {
-  /* The hamburger button makes the header slightly taller */
-  #hero {
-    min-height: calc(100svh - 59px);
-  }
 }
  </style>

@@ -27,10 +27,10 @@
   flex-grow: 1;
 }
 .site-footer {
-  background-color: white;
-  color: #4b5563;
+  background-color: var(--color-space-deep);
+  color: var(--color-star-gray);
   text-align: center;
   padding: 1rem;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid color-mix(in srgb, var(--color-star-gray) 10%, transparent);
 }
 </style>
