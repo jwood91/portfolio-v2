@@ -11,32 +11,17 @@
   --color-star-white: #f8fafc;
   --color-star-gray: #94a3b8;
 
-  --background-image-gradient-nebula: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%);
-  --background-image-gradient-space: linear-gradient(180deg, #0a0a0f 0%, #1a1a28 100%);
-  --background-image-gradient-aurora: linear-gradient(90deg, #a855f7 0%, #06b6d4 50%, #3b82f6 100%);
+  --background-image-gradient-nebula: linear-gradient(135deg, var(--color-nebula-purple), var(--color-electric-blue));
+  --background-image-gradient-aurora: linear-gradient(90deg, var(--color-nebula-purple), var(--color-cosmic-cyan), var(--color-electric-blue));
 
-  --shadow-glow-purple: 0 0 20px rgba(168, 85, 247, 0.5);
-  --shadow-glow-blue: 0 0 20px rgba(59, 130, 246, 0.5);
-  --shadow-glow-cyan: 0 0 20px rgba(6, 182, 212, 0.5);
-  --shadow-glow-subtle: 0 0 40px rgba(168, 85, 247, 0.15);
+  --shadow-glow-purple: 0 0 20px color-mix(in srgb, var(--color-nebula-purple) 50%, transparent);
+  --shadow-glow-subtle: 0 0 40px color-mix(in srgb, var(--color-nebula-purple) 15%, transparent);
 
   --font-sans: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-glow-pulse: glow-pulse 2s ease-in-out infinite;
-  --animate-slide-in-right: slide-in-right 0.3s ease-out;
-  --animate-terminal-cursor: terminal-cursor 1s step-end infinite;
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
@@ -44,8 +29,6 @@
   }
 
   body {
-    margin: 0;
-    font-family: var(--font-sans);
     background-color: var(--color-space-black);
     color: var(--color-star-white);
   }
@@ -67,35 +50,5 @@
     background: color-mix(in srgb, var(--color-space-void) 60%, transparent);
     border: 1px solid color-mix(in srgb, var(--color-star-gray) 10%, transparent);
     backdrop-filter: blur(16px);
-  }
-
-  .text-gradient {
-    background-image: var(--background-image-gradient-nebula);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .markdown > * + * {
-    margin-top: 0.75rem;
-  }
-
-  .markdown ul,
-  .markdown ol {
-    padding-left: 1.25rem;
-  }
-
-  .markdown ul {
-    list-style: disc;
-  }
-
-  .markdown ol {
-    list-style: decimal;
-  }
-
-  .markdown a {
-    color: var(--color-cosmic-cyan);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
   }
 }
