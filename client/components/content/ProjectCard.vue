@@ -155,7 +155,7 @@ watch(githubRepoPath, loadStats)
     />
 
     <!-- GitHub statistics -->
-    <div class="from-electric-blue/10 to-nebula-purple/10 rounded-xl bg-gradient-to-r p-4">
+    <div class="from-forest/15 to-mint/10 rounded-xl bg-gradient-to-r p-4">
       <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <div
           v-for="stat in displayedStats"
@@ -164,7 +164,7 @@ watch(githubRepoPath, loadStats)
         >
           <Icon
             :name="stat.icon"
-            class="text-cosmic-cyan h-4 w-4"
+            class="text-fern h-4 w-4"
             aria-hidden="true"
           />
 

@@ -29,7 +29,7 @@ const techStack = [
                     item: 'basis-1/3 sm:basis-1/5 md:basis-1/8 px-2 sm:px-3 justify-center'
                 }"
             >
-            <div class="group flex flex-col items-center justify-center p-2 sm:p-4 w-full h-20 sm:h-24 rounded-xl border border-star-gray/10 bg-space-void cursor-pointer hover:shadow-glow-purple transition-all duration-300 ease-out">
+            <div class="group flex flex-col items-center justify-center p-2 sm:p-4 w-full h-20 sm:h-24 rounded-xl border border-star-gray/10 bg-space-void cursor-pointer hover:shadow-glow-strong transition-all duration-300 ease-out">
               <UIcon 
                 :name="item.icon" 
                 :class="['w-8 h-8 sm:w-10 sm:h-10 transition-all duration-300 ease-out group-hover:scale-125 group-hover:-translate-y-1 group-hover:rotate-6', item.color, 'text-star-gray']" 

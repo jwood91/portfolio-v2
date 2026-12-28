@@ -5,17 +5,19 @@
   --color-space-black: #0a0a0f;
   --color-space-deep: #12121a;
   --color-space-void: #1a1a28;
-  --color-nebula-purple: #a855f7;
-  --color-electric-blue: #3b82f6;
-  --color-cosmic-cyan: #06b6d4;
+  --color-pine: #0b4a3a;
+  --color-forest: #15803d;
+  --color-moss: #5a9216;
+  --color-fern: #22c55e;
+  --color-mint: #86efac;
   --color-star-white: #f8fafc;
   --color-star-gray: #94a3b8;
 
-  --background-image-gradient-nebula: linear-gradient(135deg, var(--color-nebula-purple), var(--color-electric-blue));
-  --background-image-gradient-aurora: linear-gradient(90deg, var(--color-nebula-purple), var(--color-cosmic-cyan), var(--color-electric-blue));
+  --background-image-gradient-forest: linear-gradient(135deg, var(--color-pine), var(--color-forest), var(--color-moss));
+  --background-image-gradient-aurora: linear-gradient(90deg, var(--color-forest), var(--color-fern), var(--color-mint));
 
-  --shadow-glow-purple: 0 0 20px color-mix(in srgb, var(--color-nebula-purple) 50%, transparent);
-  --shadow-glow-subtle: 0 0 40px color-mix(in srgb, var(--color-nebula-purple) 15%, transparent);
+  --shadow-glow-strong: 0 0 20px color-mix(in srgb, var(--color-fern) 40%, transparent);
+  --shadow-glow-subtle: 0 0 40px color-mix(in srgb, var(--color-fern) 12%, transparent);
 
   --font-sans: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;

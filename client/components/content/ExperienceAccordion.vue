@@ -29,7 +29,7 @@ const yearsLabel = (years: number) => `${years} ${years === 1 ? 'year' : 'years'
       root: 'space-y-4',
       item: 'rounded-2xl border-b-0 transition-shadow duration-200 data-[state=open]:shadow-glow-subtle',
       trigger:
-        'glass cursor-pointer gap-4 rounded-xl bg-origin-border px-5 py-4 text-star-white transition duration-200 hover:border-nebula-purple/30 hover:bg-space-void data-[state=open]:bg-gradient-nebula md:px-8 md:py-5',
+        'glass cursor-pointer gap-4 rounded-xl bg-origin-border px-5 py-4 text-star-white transition duration-200 hover:border-fern/30 hover:bg-space-void data-[state=open]:bg-gradient-forest md:px-8 md:py-5',
       label:
         'flex min-w-0 flex-1 flex-col gap-1 text-base font-semibold sm:flex-row sm:items-center sm:justify-between sm:gap-6 md:text-xl',
       body: 'p-0 pt-4 text-base',
@@ -53,7 +53,7 @@ const yearsLabel = (years: number) => `${years} ${years === 1 ? 'year' : 'years'
         <p class="text-star-gray inline-flex items-center gap-2 font-mono text-sm">
           <Icon
             name="mdi:briefcase-outline"
-            class="text-nebula-purple h-5 w-5"
+            class="text-fern h-5 w-5"
             aria-hidden="true"
           />
           {{ yearsLabel(item.yearsExperience) }}

@@ -74,13 +74,13 @@ const componentProps = computed(() => {
 })
 
 const baseClasses =
-  'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nebula-purple focus-visible:ring-offset-2 focus-visible:ring-offset-space-black'
+  'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fern focus-visible:ring-offset-2 focus-visible:ring-offset-space-black'
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-gradient-nebula text-star-white shadow-glow-subtle hover:shadow-glow-purple hover:translate-y-[-1px]',
+    'bg-gradient-forest text-star-white shadow-glow-subtle hover:shadow-glow-strong hover:translate-y-[-1px]',
   secondary:
-    'glass text-star-white hover:bg-space-void hover:border-nebula-purple/30 hover:shadow-glow-subtle',
+    'glass text-star-white hover:bg-space-void hover:border-fern/30 hover:shadow-glow-subtle',
   ghost: 'bg-transparent text-star-white hover:bg-space-void/50',
 }
 

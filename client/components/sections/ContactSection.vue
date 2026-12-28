@@ -32,14 +32,14 @@ const links = computed(() =>
           >
             <a
               :href="link.url"
-              class="group focus-visible:ring-nebula-purple block rounded-2xl focus-visible:ring-2 focus-visible:outline-none"
+              class="group focus-visible:ring-fern block rounded-2xl focus-visible:ring-2 focus-visible:outline-none"
               :target="link.isExternal ? '_blank' : undefined"
               :rel="link.isExternal ? 'noopener noreferrer' : undefined"
             >
               <Card class="group-hover:shadow-glow-subtle flex items-center gap-4">
                 <Icon
                   :name="link.icon"
-                  class="text-nebula-purple h-10 w-10 shrink-0"
+                  class="bg-gradient-aurora h-10 w-10 shrink-0"
                   aria-hidden="true"
                 />
                 <div class="min-w-0">
