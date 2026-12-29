@@ -1,3 +1,23 @@
+<script setup lang="ts">
+// Runs as soon as the HTML has arrived, so scrolling before Vue starts never shows blank sections.
+// Works with components/animations/ScrollReveal.vue, and must use the same attributes and threshold.
+const revealScript = `(() => {
+  const observer = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (isIntersecting) {
+        target.dataset.revealed = ''
+        observer.unobserve(target)
+      }
+    }
+  }, { threshold: 0.2 })
+  document.querySelectorAll('[data-reveal]').forEach((element) => observer.observe(element))
+})()`
+
+if (import.meta.server) {
+  useHead({ script: [{ innerHTML: revealScript, tagPosition: 'bodyClose' }] })
+}
+</script>
+
 <template>
   <NuxtLayout>
     <div>

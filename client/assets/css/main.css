@@ -61,6 +61,19 @@
   .glass {
     background: color-mix(in srgb, var(--color-space-void) 60%, transparent);
     border: 1px solid color-mix(in srgb, var(--color-star-gray) 10%, transparent);
-    backdrop-filter: blur(16px);
+  }
+
+  /* Used by ScrollReveal.vue. Blocks are only hidden when a script can reveal them again. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+      transition:
+        transform 600ms ease-out,
+        opacity 600ms ease-out;
+    }
+
+    [data-reveal]:not([data-revealed]) {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
   }
 }

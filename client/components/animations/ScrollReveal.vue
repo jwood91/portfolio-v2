@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref, useTemplateRef } from 'vue'
+import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
 
 const props = withDefaults(
   defineProps<{
@@ -12,46 +12,41 @@ const props = withDefaults(
   }
 )
 
-const isVisible = ref(false)
 const elementRef = useTemplateRef<HTMLElement>('elementRef')
 
+let stopWatching: (() => void) | undefined
+
+// The styles are in main.css, as a separate stylesheet would delay the hero image.
+// On page load the inline script in app.vue reveals blocks before Vue has started.
+// This covers blocks added later, such as when navigating from another page.
 onMounted(() => {
-  if (typeof window === 'undefined') {
+  const element = elementRef.value
+  if (!element || 'revealed' in element.dataset) {
     return
   }
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (prefersReducedMotion) {
-    isVisible.value = true
-    return
-  }
-
-  if (!elementRef.value) {
-    return
-  }
-
-  // Use IntersectionObserver to trigger the reveal once per element.
-  const observer = new IntersectionObserver(
-    (entries) => {
-      if (entries[0]?.isIntersecting) {
-        isVisible.value = true
-        observer.disconnect()
+  // Reveal once, when a fifth of the element is on screen.
+  stopWatching = watchInView(
+    element,
+    (isInView) => {
+      if (isInView) {
+        element.dataset.revealed = ''
+        stopWatching?.()
       }
     },
-    { threshold: 0.2 }
+    0.2
   )
-
-  observer.observe(elementRef.value)
 })
+
+onBeforeUnmount(() => stopWatching?.())
 </script>
 
 <template>
   <component
     :is="props.as"
     ref="elementRef"
-    class="transition-[transform,opacity] duration-[600ms] ease-out"
+    data-reveal
     :style="{ transitionDelay: `${props.delay}ms` }"
-    :class="isVisible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'"
   >
     <slot />
   </component>

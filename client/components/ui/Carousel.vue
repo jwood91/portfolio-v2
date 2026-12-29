@@ -2,14 +2,56 @@
 import { heroTechnologies } from '~/data/hero'
 
 const techStack = [...heroTechnologies].sort((a, b) => a.order - b.order)
+
+const rootRef = useTemplateRef<HTMLElement>('rootRef')
+const carouselRef = useTemplateRef('carouselRef')
+
+let isInView = true
+let isPaused = false
+let stopWatching: (() => void) | undefined
+
+// Auto-scroll redraws on every frame, so only run it while the carousel is on screen.
+// isPaused is only set here, so a carousel the visitor has stopped stays stopped.
+const syncAutoScroll = () => {
+  const autoScroll = carouselRef.value?.emblaApi?.plugins().autoScroll
+  if (!autoScroll) {
+    return
+  }
+
+  if (!isInView && autoScroll.isPlaying()) {
+    autoScroll.stop()
+    isPaused = true
+  } else if (isInView && isPaused) {
+    isPaused = false
+    autoScroll.play(0)
+  }
+}
+
+onMounted(() => {
+  if (!rootRef.value) {
+    return
+  }
+
+  stopWatching = watchInView(rootRef.value, (inView) => {
+    isInView = inView
+    syncAutoScroll()
+  })
+
+  // The plugin loads late and starts itself, which can happen after scrolling past.
+  carouselRef.value?.emblaApi?.on('autoScroll:play', () => queueMicrotask(syncAutoScroll))
+})
+
+onBeforeUnmount(() => stopWatching?.())
 </script>
 
 <template>
   <div
+    ref="rootRef"
     class="w-full bg-space-deep py-4 sm:py-6 z-10 shrink-0 border-t border-star-gray/10 shadow-glow-subtle"
   >
     <div class="w-full">
       <UCarousel
+        ref="carouselRef"
         v-slot="{ item }"
         :items="techStack"
         loop

@@ -80,7 +80,7 @@ const variantClasses: Record<ButtonVariant, string> = {
   primary:
     'bg-gradient-forest text-star-white shadow-glow-subtle hover:shadow-glow-strong hover:translate-y-[-1px]',
   secondary:
-    'glass text-star-white hover:bg-space-void hover:border-fern/30 hover:shadow-glow-subtle',
+    'glass backdrop-blur-lg text-star-white hover:bg-space-void hover:border-fern/30 hover:shadow-glow-subtle',
   ghost: 'bg-transparent text-star-white hover:bg-space-void/50',
 }
 

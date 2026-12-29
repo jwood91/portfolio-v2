@@ -1,4 +1,5 @@
 import heroBackground from '~/assets/images/coding-image.webp'
+import heroBackgroundMobile from '~/assets/images/coding-image-mobile.webp'
 
 export interface HeroAction {
   label: string
@@ -24,6 +25,8 @@ export interface HeroContent {
   headlineSuffix: string
   /** Any image URL. It is decorative, so it needs no alt text. */
   backgroundImage: string
+  /** Version for portrait phones, cropped to about 4:5 so it downloads faster */
+  backgroundImageMobile: string
   actions: HeroAction[]
 }
 
@@ -33,6 +36,7 @@ export const hero: HeroContent = {
   headlineWords: ['develop', 'ship', 'deliver', 'maintain'],
   headlineSuffix: 'applications for the web',
   backgroundImage: heroBackground,
+  backgroundImageMobile: heroBackgroundMobile,
   actions: [
     { label: 'Get in Touch', url: '#contact', variant: 'secondary', order: 1 },
     { label: 'View Projects', url: '#projects', variant: 'primary', order: 2 },

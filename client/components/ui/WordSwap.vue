@@ -15,10 +15,12 @@ const props = withDefaults(
 )
 
 const text = ref(props.words[0] ?? '')
+const elementRef = useTemplateRef<HTMLElement>('elementRef')
 
 let timer: ReturnType<typeof setTimeout> | undefined
 let index = 0
 let deleting = true
+let stopWatching: (() => void) | undefined
 
 function tick() {
   const word = props.words[index] ?? ''
@@ -40,16 +42,27 @@ function tick() {
 
 onMounted(() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (props.words.length > 1 && !reduceMotion) {
-    timer = setTimeout(tick, props.holdMs)
+  if (props.words.length < 2 || reduceMotion || !elementRef.value) {
+    return
   }
+
+  // Pause while off screen, then carry on from the same letter.
+  stopWatching = watchInView(elementRef.value, (isInView) => {
+    clearTimeout(timer)
+    if (isInView) {
+      timer = setTimeout(tick, props.holdMs)
+    }
+  })
 })
 
-onBeforeUnmount(() => clearTimeout(timer))
+onBeforeUnmount(() => {
+  clearTimeout(timer)
+  stopWatching?.()
+})
 </script>
 
 <template>
-  <span>
+  <span ref="elementRef">
     <!-- Screen readers get one stable word instead of every keystroke -->
     <span class="sr-only">{{ words[0] }}</span>
     <span aria-hidden="true">

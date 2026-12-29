@@ -4,8 +4,29 @@ import { hero } from '~/data/hero'
 const actions = [...hero.actions].sort((a, b) => a.order - b.order)
 
 const backgroundStyle = {
-  backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("${hero.backgroundImage}")`,
+  '--hero-image': `url("${hero.backgroundImage}")`,
+  '--hero-image-mobile': `url("${hero.backgroundImageMobile}")`,
 }
+
+// Fetch the background early instead of after the CSS has been applied.
+// Leave out fetchpriority: 'high', as it competes with the CSS and delays the first paint.
+// These media queries must match the one in the styles below, so only one image downloads.
+useHead({
+  link: [
+    {
+      rel: 'preload',
+      as: 'image',
+      href: hero.backgroundImageMobile,
+      media: '(max-width: 767px) and (orientation: portrait)',
+    },
+    {
+      rel: 'preload',
+      as: 'image',
+      href: hero.backgroundImage,
+      media: '(min-width: 768px), (orientation: landscape)',
+    },
+  ],
+})
 </script>
 
 <template>
@@ -36,7 +57,7 @@ const backgroundStyle = {
         </Button>
       </div>
     </Container>
-    <Carousel />
+    <LazyCarousel hydrate-on-idle />
   </Section>
 </template>
 
@@ -46,8 +67,16 @@ const backgroundStyle = {
   padding-block: 0;
   /* Fill the viewport below the sticky header; svh excludes mobile browser toolbars */
   min-height: calc(100svh - 4rem);
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), var(--hero-image);
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  #hero {
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), var(--hero-image-mobile);
+  }
 }
 </style>

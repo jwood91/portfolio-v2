@@ -16,6 +16,17 @@ export default defineNuxtConfig({
     },
   },
 
+  hooks: {
+    // Nuxt prefetches every image in the build, so phones would download both hero images.
+    'build:manifest'(manifest) {
+      for (const file of Object.values(manifest)) {
+        if (file.resourceType === 'image') {
+          file.prefetch = false
+        }
+      }
+    },
+  },
+
   components: [
     {
       path: '~/components',
