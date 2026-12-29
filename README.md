@@ -99,6 +99,7 @@ Edit the files in `client/data/`. The components do not need to change.
 | `technologies.ts` | Skills, with their icons and colours |
 | `projects.ts` | Projects, links and screenshots |
 | `contact.ts` | Contact links |
+| `errorPage.ts` | "Page not found" and error messages |
 
 Projects and jobs refer to skills by their `slug` in `technologies.ts`. A slug that does not match is left out of the page without an error.
 
