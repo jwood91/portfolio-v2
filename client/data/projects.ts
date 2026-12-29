@@ -53,7 +53,7 @@ export const projects: Project[] = [
     title: 'Portfolio Website',
     slug: 'portfolio-website',
     shortDescription:
-      'My personal portfolio, built with Nuxt, Vue and TypeScript. It has reusable components, content driven by typed data files, and live repository stats from the GitHub API. I intend to add a CMS to this at some point so I have set up the data in files that can be easily plugged into the CMS later',
+      'My personal portfolio, built with Nuxt, Vue and TypeScript. It has reusable components, content driven by typed data files, and live repository stats from the GitHub API. The content is kept in separate data files, so a CMS can be plugged in later.',
     thumbnailUrl: portfolioThumbnail,
     thumbnailUrlMobile: portfolioThumbnailMobile,
     thumbnailAlt: 'The top of the website, with a large heading over a dark photo of code',
