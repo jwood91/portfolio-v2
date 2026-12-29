@@ -1,0 +1,34 @@
+# Production image. Dockerfile is for local development only.
+
+# Stage 1: install every package and build the site
+FROM node:22-alpine AS build
+WORKDIR /app
+
+# Copied on their own so packages are only reinstalled when these files change.
+# Install scripts are skipped because "nuxt prepare" needs the source code, and the build runs it anyway.
+COPY package.json package-lock.json .npmrc ./
+RUN npm ci --ignore-scripts
+
+COPY . .
+RUN npm run build
+
+# Stage 2: only the built site, without source code or development packages
+FROM node:22-alpine
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV HOST=0.0.0.0
+ENV PORT=3000
+
+COPY --from=build --chown=node:node /app/.output ./.output
+
+# Do not run as root
+USER node
+
+EXPOSE 3000
+
+# Lets Docker and the hosting platform see whether the site is responding
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget -q --spider http://127.0.0.1:3000/ || exit 1
+
+CMD ["node", ".output/server/index.mjs"]

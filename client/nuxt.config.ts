@@ -16,6 +16,11 @@ export default defineNuxtConfig({
     },
   },
 
+  nitro: {
+    // The Node server does not compress files itself, so make compressed copies at build time.
+    compressPublicAssets: true,
+  },
+
   hooks: {
     // Nuxt prefetches every image in the build, so phones would download both hero images.
     'build:manifest'(manifest) {

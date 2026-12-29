@@ -108,7 +108,24 @@ Formatting is set in `client/.prettierrc`. In VS Code, install the Prettier exte
 
 ## Deployment
 
-The production build is a Node server, started with `node .output/server/index.mjs` from `client/`. The included `Dockerfile` runs the development server only, so do not use it for a live site.
+`client/Dockerfile.prod` builds a small image that contains only the finished site. `client/Dockerfile` is for local development and should not be used for a live site.
+
+Try the production version on your own machine at <http://localhost:3100>:
+
+```bash
+docker build -f client/Dockerfile.prod -t portfolio client
+docker run --rm -p 3100:3000 portfolio
+```
+
+To deploy it on a platform that builds from Docker, such as Coolify, use these settings:
+
+| Setting | Value |
+| --- | --- |
+| Base directory | `/client` |
+| Dockerfile | `Dockerfile.prod` |
+| Port | `3000` |
+
+The image needs no environment variables. It includes a health check and does not run as root. CSS and JavaScript are served compressed, but the HTML is not, so turn on compression in the proxy in front of it.
 
 ## Planned
 

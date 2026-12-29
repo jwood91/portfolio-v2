@@ -1,0 +1,15 @@
+# Keeps local files, build output and secrets out of the images
+node_modules
+.nuxt
+.output
+.nitro
+.cache
+dist
+.git
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Dockerfile*
+.dockerignore
