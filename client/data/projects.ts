@@ -38,7 +38,7 @@ export interface Project {
 //       'Internal tooling to bootstrap services, pipelines, and environment templates.',
 //     thumbnailUrl:
 //       'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80',
-//     technologySlugs: ['typescript', 'nuxt', 'github-actions'],
+//     technologySlugs: ['typescript', 'nuxt', 'bitbucket-pipelines'],
 //     links: [
 //       { label: 'Live demo', url: '#', type: 'demo' },
 //       { label: 'Repository', url: 'https://example.com/repo', type: 'github' },

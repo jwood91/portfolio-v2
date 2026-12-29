@@ -1,49 +1,48 @@
 <script setup lang="ts">
-import VueTypewriterEffect from "vue-typewriter-effect";
+import { hero } from '~/data/hero'
 
-const isReady = ref(false)
-onMounted(() => { isReady.value = true })
+const actions = [...hero.actions].sort((a, b) => a.order - b.order)
+
+const backgroundStyle = {
+  backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("${hero.backgroundImage}")`,
+}
 </script>
- <template>
-    <!-- z-10 keeps the carousel glow above the About section that follows -->
-    <Section id="hero" class="relative z-10 flex flex-col">
-      <Container class="flex flex-1 flex-col items-center justify-center gap-8 py-8 text-center">
-        <!-- Fixed minimum height stops the buttons moving while the text types out -->
-        <div class="flex min-h-[80px] w-full flex-col justify-center sm:min-h-[120px]">
-          <vue-typewriter-effect
-            v-show="isReady"
-            :strings="['Hello, my name is Joe,\nI am a web developer']"
-          />
-        </div>
 
-        <div class="flex flex-wrap justify-center gap-4">
-          <Button tag="a" href="#contact" variant="secondary">Get in Touch</Button>
-          <Button tag="a" href="#projects">View Projects</Button>
-        </div>
-      </Container>
-      <Carousel />
-    </Section>
- </template>
+<template>
+  <!-- z-10 keeps the carousel glow above the About section that follows -->
+  <Section id="hero" class="relative z-10 flex flex-col" :style="backgroundStyle">
+    <Container class="flex flex-1 flex-col items-center justify-center gap-8 py-8 text-center">
+      <h1 class="text-star-white text-3xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+        <span class="mb-3 block text-balance text-xl font-medium sm:text-2xl">{{ hero.greeting }}</span>
+        <!-- The changing word has its own line so the rest of the heading stays still -->
+        <span class="block">{{ hero.headlinePrefix }} <WordSwap :words="hero.headlineWords" /></span>
+        <span class="block text-balance">{{ hero.headlineSuffix }}</span>
+      </h1>
 
- <style scoped>
+      <div class="flex flex-wrap justify-center gap-4">
+        <Button
+          v-for="action in actions"
+          :key="action.label"
+          tag="a"
+          :href="action.url"
+          :variant="action.variant"
+        >
+          {{ action.label }}
+        </Button>
+      </div>
+    </Container>
+    <Carousel />
+  </Section>
+</template>
 
- #hero {
+<style scoped>
+#hero {
   /* Drop the default Section padding so the carousel meets the bottom edge */
   padding-block: 0;
   /* Fill the viewport below the sticky header; svh excludes mobile browser toolbars */
   min-height: calc(100svh - 4rem);
-  background-image: 
-    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
-    url('~/assets/images/coding-image.png');
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
 }
-
-:deep(.Typewriter__wrapper),
-:deep(.Typewriter__cursor) {
-  font-size: clamp(20px, 5vw, 40px);
-  white-space: pre-line;
-  line-height: 1.3;
-}
- </style>
+</style>
