@@ -108,9 +108,25 @@ Formatting is set in `client/.prettierrc`. In VS Code, install the Prettier exte
 
 ## Deployment
 
+The site is published as plain files on [Cloudflare Pages](https://developers.cloudflare.com/pages/), which rebuilds it on every push to `master`. Connect this repository as a Pages project with these settings:
+
+| Setting | Value |
+| --- | --- |
+| Production branch | `master` |
+| Framework preset | None |
+| Root directory | `client` |
+| Build command | `npm run generate` |
+| Build output directory | `dist` |
+
+No environment variables are needed. The Node version is set in `client/.nvmrc`. The build includes the type check, so a type error stops the deploy and the current site stays live.
+
+### Docker
+
+The site can also run on your own server.
+
 `client/Dockerfile.prod` builds a small image that contains only the finished site. `client/Dockerfile` is for local development and should not be used for a live site.
 
-Try the production version on your own machine at <http://localhost:3100>:
+Try it on your own machine at <http://localhost:3100>:
 
 ```bash
 docker build -f client/Dockerfile.prod -t portfolio client
