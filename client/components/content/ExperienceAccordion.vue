@@ -41,21 +41,13 @@ const yearsLabel = (years: number) => `${years} ${years === 1 ? 'year' : 'years'
     </template>
 
     <template #trailing="{ open }">
-      <Icon
-        :name="open ? 'mdi:minus' : 'mdi:plus'"
-        class="h-6 w-6 shrink-0"
-        aria-hidden="true"
-      />
+      <Icon :name="open ? 'mdi:minus' : 'mdi:plus'" class="h-6 w-6 shrink-0" aria-hidden="true" />
     </template>
 
     <template #body="{ item }">
       <Card class="space-y-5">
         <p class="text-star-gray inline-flex items-center gap-2 font-mono text-sm">
-          <Icon
-            name="mdi:briefcase-outline"
-            class="text-fern h-5 w-5"
-            aria-hidden="true"
-          />
+          <Icon name="mdi:briefcase-outline" class="text-fern h-5 w-5" aria-hidden="true" />
           {{ yearsLabel(item.yearsExperience) }}
         </p>
 

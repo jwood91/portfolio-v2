@@ -13,9 +13,14 @@ const backgroundStyle = {
   <Section id="hero" class="relative z-10 flex flex-col" :style="backgroundStyle">
     <Container class="flex flex-1 flex-col items-center justify-center gap-8 py-8 text-center">
       <h1 class="text-star-white text-3xl font-bold leading-tight sm:text-5xl lg:text-6xl">
-        <span class="mb-3 block text-balance text-xl font-medium sm:text-2xl">{{ hero.greeting }}</span>
+        <span class="mb-3 block text-balance text-xl font-medium sm:text-2xl">
+          {{ hero.greeting }}
+        </span>
         <!-- The changing word has its own line so the rest of the heading stays still -->
-        <span class="block">{{ hero.headlinePrefix }} <WordSwap :words="hero.headlineWords" /></span>
+        <span class="block">
+          {{ hero.headlinePrefix }}
+          <WordSwap :words="hero.headlineWords" />
+        </span>
         <span class="block text-balance">{{ hero.headlineSuffix }}</span>
       </h1>
 

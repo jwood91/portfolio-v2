@@ -2,12 +2,8 @@
 export default defineNuxtConfig({
   devtools: { enabled: true },
 
-   modules: [
-   '@nuxt/ui'
-  ],
-  css: [
-    '@/assets/css/main.css'
-  ],
+  modules: ['@nuxt/ui'],
+  css: ['@/assets/css/main.css'],
 
   icon: {
     clientBundle: {
@@ -21,10 +17,10 @@ export default defineNuxtConfig({
   },
 
   components: [
-  {
-    path: '~/components',
-    pathPrefix: false,
-  },
+    {
+      path: '~/components',
+      pathPrefix: false,
+    },
   ],
 
   typescript: {
@@ -39,7 +35,4 @@ export default defineNuxtConfig({
       },
     },
   },
-
- 
-
 })

@@ -9,9 +9,7 @@ const experienceItems = computed(() =>
     .map(({ technologySlugs, ...role }) => ({
       ...role,
       technologies: technologySlugs
-        .map((slug) =>
-          technologies.find((technology) => technology.slug === slug)
-        )
+        .map((slug) => technologies.find((technology) => technology.slug === slug))
         .filter((technology) => technology !== undefined),
     }))
 )
@@ -22,9 +20,7 @@ const experienceItems = computed(() =>
     <Container>
       <div class="space-y-10">
         <ScrollReveal>
-          <h2 class="text-star-white text-3xl font-bold md:text-4xl">
-            Professional Experience
-          </h2>
+          <h2 class="text-star-white text-3xl font-bold md:text-4xl">Professional Experience</h2>
         </ScrollReveal>
 
         <ScrollReveal :delay="150">

@@ -15,9 +15,7 @@ const links = computed(() =>
       <div class="space-y-10">
         <ScrollReveal>
           <div class="space-y-3">
-            <h2 class="text-star-white text-3xl font-bold md:text-4xl">
-              Get in Touch
-            </h2>
+            <h2 class="text-star-white text-3xl font-bold md:text-4xl">Get in Touch</h2>
             <p class="text-star-gray max-w-2xl text-base leading-relaxed">
               I'm open to new opportunities, so feel free to email me or connect with me online.
             </p>
@@ -25,11 +23,7 @@ const links = computed(() =>
         </ScrollReveal>
 
         <div class="grid gap-6 lg:grid-cols-3 lg:gap-8">
-          <ScrollReveal
-            v-for="(link, index) in links"
-            :key="link.name"
-            :delay="150 + index * 100"
-          >
+          <ScrollReveal v-for="(link, index) in links" :key="link.name" :delay="150 + index * 100">
             <a
               :href="link.url"
               class="group focus-visible:ring-fern block rounded-2xl focus-visible:ring-2 focus-visible:outline-none"
@@ -44,7 +38,9 @@ const links = computed(() =>
                 />
                 <div class="min-w-0">
                   <h3 class="text-star-white text-lg font-semibold">{{ link.name }}</h3>
-                  <p class="text-star-gray group-hover:text-star-white text-sm break-words transition-colors duration-200">
+                  <p
+                    class="text-star-gray group-hover:text-star-white text-sm break-words transition-colors duration-200"
+                  >
                     {{ link.description }}
                   </p>
                 </div>

@@ -1,9 +1,7 @@
-
 <script setup lang="ts">
 import { computed } from 'vue'
 import { projects } from '~/data/projects'
 import { technologies } from '~/data/technologies'
-
 
 const projectCards = computed(() =>
   [...projects]
@@ -12,9 +10,7 @@ const projectCards = computed(() =>
       title: project.title,
       description: project.shortDescription,
       technologies: project.technologySlugs
-        .map((slug) =>
-          technologies.find((technology) => technology.slug === slug)
-        )
+        .map((slug) => technologies.find((technology) => technology.slug === slug))
         .filter((technology) => technology !== undefined),
       links: project.links,
       status: project.projectStatus,
@@ -29,9 +25,7 @@ const projectCards = computed(() =>
       <div class="space-y-10">
         <ScrollReveal>
           <div class="space-y-3">
-            <h2 class="text-star-white text-3xl font-bold md:text-4xl">
-              Projects
-            </h2>
+            <h2 class="text-star-white text-3xl font-bold md:text-4xl">Projects</h2>
             <p class="text-star-gray max-w-2xl text-base leading-relaxed">
               Projects I have built and am working on currently.
             </p>

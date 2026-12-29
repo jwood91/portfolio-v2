@@ -26,7 +26,9 @@ import { about } from '~/data/about'
                 {{ paragraph }}
               </p>
             </div>
-            <Button tag="a" :href="about.action.url" class="shrink-0">{{ about.action.label }}</Button>
+            <Button tag="a" :href="about.action.url" class="shrink-0">
+              {{ about.action.label }}
+            </Button>
           </Card>
         </ScrollReveal>
       </div>

@@ -12,10 +12,7 @@ const props = withDefaults(
 </script>
 
 <template>
-  <section
-  :id = "props.id"
-    class="py-22 md:py-32 bg-space-black"
-  >
+  <section :id="props.id" class="py-22 md:py-32 bg-space-black">
     <slot />
   </section>
 </template>

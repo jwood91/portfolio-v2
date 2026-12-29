@@ -27,7 +27,7 @@ docker compose build --no-cache
 docker compose up -d
 ```
 
-There is no test runner or linter. Type checking is the only automated check, and `typeCheck: true` in `nuxt.config.ts` also runs it during dev and build.
+Code style is set in `client/.prettierrc`. Prettier is not a dependency, so format through the editor extension or match the existing style by hand. There is no test runner or linter. Type checking is the only automated check, and `typeCheck: true` in `nuxt.config.ts` also runs it during dev and build.
 
 ## Architecture
 

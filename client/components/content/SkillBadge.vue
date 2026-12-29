@@ -6,7 +6,7 @@ const props = withDefaults(
     color?: string
   }>(),
   {
-    icon: undefined
+    icon: undefined,
   }
 )
 </script>

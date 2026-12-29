@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@import "@nuxt/ui";
+@import 'tailwindcss';
+@import '@nuxt/ui';
 
 @theme {
   --color-space-black: #0a0a0f;
@@ -13,8 +13,18 @@
   --color-star-white: #f8fafc;
   --color-star-gray: #94a3b8;
 
-  --background-image-gradient-forest: linear-gradient(135deg, var(--color-pine), var(--color-forest), var(--color-moss));
-  --background-image-gradient-aurora: linear-gradient(90deg, var(--color-forest), var(--color-fern), var(--color-mint));
+  --background-image-gradient-forest: linear-gradient(
+    135deg,
+    var(--color-pine),
+    var(--color-forest),
+    var(--color-moss)
+  );
+  --background-image-gradient-aurora: linear-gradient(
+    90deg,
+    var(--color-forest),
+    var(--color-fern),
+    var(--color-mint)
+  );
 
   --shadow-glow-strong: 0 0 20px color-mix(in srgb, var(--color-fern) 40%, transparent);
   --shadow-glow-subtle: 0 0 40px color-mix(in srgb, var(--color-fern) 12%, transparent);

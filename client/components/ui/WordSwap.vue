@@ -52,7 +52,10 @@ onBeforeUnmount(() => clearTimeout(timer))
   <span>
     <!-- Screen readers get one stable word instead of every keystroke -->
     <span class="sr-only">{{ words[0] }}</span>
-    <span aria-hidden="true"><span class="text-fern">{{ text }}</span><span class="cursor motion-reduce:hidden" /></span>
+    <span aria-hidden="true">
+      <span class="text-fern">{{ text }}</span>
+      <span class="cursor motion-reduce:hidden" />
+    </span>
   </span>
 </template>
 

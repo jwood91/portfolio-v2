@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import type { Technology } from '~/data/technologies'
@@ -39,18 +38,12 @@ const statusColorMap: Record<Project['projectStatus'], string> = {
   planned: '#a78bfa',
 }
 
-const statusLabel = computed(() =>
-  props.status ? statusLabelMap[props.status] : ''
-)
+const statusLabel = computed(() => (props.status ? statusLabelMap[props.status] : ''))
 
-const statusColor = computed(() =>
-  props.status ? statusColorMap[props.status] : undefined
-)
+const statusColor = computed(() => (props.status ? statusColorMap[props.status] : undefined))
 
 // GitHub repository
-const githubLink = computed(() =>
-  props.links.find((link) => link.type === 'github')
-)
+const githubLink = computed(() => props.links.find((link) => link.type === 'github'))
 
 const githubRepoPath = computed(() => {
   const url = githubLink.value?.url
@@ -162,11 +155,7 @@ watch(githubRepoPath, loadStats)
           :key="stat.label"
           class="border-star-gray/10 bg-space-black/30 flex items-center gap-2 rounded-lg border px-3 py-2"
         >
-          <Icon
-            :name="stat.icon"
-            class="text-fern h-4 w-4"
-            aria-hidden="true"
-          />
+          <Icon :name="stat.icon" class="text-fern h-4 w-4" aria-hidden="true" />
 
           <div>
             <div class="text-star-gray text-xs tracking-wide uppercase">
@@ -180,17 +169,11 @@ watch(githubRepoPath, loadStats)
         </div>
       </div>
 
-      <div
-        v-if="isStatsLoading && statItems.length === 0"
-        class="text-star-gray mt-3 text-xs"
-      >
+      <div v-if="isStatsLoading && statItems.length === 0" class="text-star-gray mt-3 text-xs">
         Loading GitHub statistics...
       </div>
 
-      <div
-        v-else-if="statItems.length === 0"
-        class="text-star-gray mt-3 text-xs"
-      >
+      <div v-else-if="statItems.length === 0" class="text-star-gray mt-3 text-xs">
         {{ unavailableMetricsLabel }}
       </div>
     </div>
@@ -203,12 +186,7 @@ watch(githubRepoPath, loadStats)
             {{ props.title }}
           </h3>
 
-          <Badge
-            v-if="props.status"
-            :label="statusLabel"
-            icon="mdi:circle"
-            :color="statusColor"
-          />
+          <Badge v-if="props.status" :label="statusLabel" icon="mdi:circle" :color="statusColor" />
         </div>
 
         <p class="text-star-gray mt-2 text-sm leading-relaxed">
@@ -237,11 +215,7 @@ watch(githubRepoPath, loadStats)
           :target="link.url.startsWith('#') ? undefined : '_blank'"
           :rel="link.url.startsWith('#') ? undefined : 'noopener noreferrer'"
         >
-          <Icon
-            :name="linkIconMap[link.type]"
-            class="h-4 w-4"
-            aria-hidden="true"
-          />
+          <Icon :name="linkIconMap[link.type]" class="h-4 w-4" aria-hidden="true" />
 
           {{ link.label }}
         </a>

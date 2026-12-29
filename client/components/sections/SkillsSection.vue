@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { computed } from 'vue'
 import { technologies } from '~/data/technologies'
@@ -54,9 +53,7 @@ const categories = computed(() => {
       <div class="space-y-10">
         <ScrollReveal>
           <div class="space-y-3">
-            <h2 class="text-star-white text-3xl font-bold md:text-4xl">
-              Skills
-            </h2>
+            <h2 class="text-star-white text-3xl font-bold md:text-4xl">Skills</h2>
             <p class="text-star-gray max-w-2xl text-base leading-relaxed">
               Technologies and tools I work with.
             </p>

@@ -1,5 +1,4 @@
-<script setup lang="ts">
-</script>
+<script setup lang="ts"></script>
 <!-- layouts/default.vue -->
 <template>
   <div class="layout-container">
