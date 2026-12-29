@@ -15,6 +15,7 @@ const props = defineProps<{
   links: ProjectLink[]
   status?: Project['projectStatus']
   thumbnailUrl: string
+  thumbnailUrlMobile?: string
 }>()
 
 const linkIconMap: Record<ProjectLink['type'], string> = {
@@ -140,12 +141,19 @@ watch(githubRepoPath, loadStats)
 <template>
   <Card class="group hover:shadow-glow-subtle flex h-full flex-col overflow-hidden">
     <!-- Project thumbnail -->
-    <img
-      :src="props.thumbnailUrl"
-      :alt="props.title"
-      class="h-48 w-full rounded-xl object-cover"
-      loading="lazy"
-    />
+    <picture>
+      <source
+        v-if="props.thumbnailUrlMobile"
+        media="(max-width: 479px)"
+        :srcset="props.thumbnailUrlMobile"
+      />
+      <img
+        :src="props.thumbnailUrl"
+        :alt="props.title"
+        class="h-48 w-full rounded-xl object-cover object-top"
+        loading="lazy"
+      />
+    </picture>
 
     <!-- GitHub statistics -->
     <div class="from-forest/15 to-mint/10 rounded-xl bg-gradient-to-r p-4">

@@ -1,3 +1,6 @@
+import portfolioThumbnail from '~/assets/images/portfolio-website.webp'
+import portfolioThumbnailMobile from '~/assets/images/portfolio-website-mobile.webp'
+
 export type ProjectStatus = 'in_progress' | 'completed' | 'archived' | 'planned'
 
 export type ProjectLinkType = 'github' | 'demo' | 'article' | 'other'
@@ -12,7 +15,10 @@ export interface Project {
   title: string
   slug: string
   shortDescription: string
+  /** Shown as a wide strip from the top of the image, about 1200px wide */
   thumbnailUrl: string
+  /** Optional version for phones, about 720px wide and 16:10, so it downloads faster */
+  thumbnailUrlMobile?: string
   technologySlugs: string[]
   links: ProjectLink[]
   startDate: string
@@ -43,11 +49,11 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: 'Portfolio Website',
-    slug: 'service-mesh-observability',
+    slug: 'portfolio-website',
     shortDescription:
       'My personal portfolio, built with Nuxt, Vue and TypeScript. It has reusable components, content driven by typed data files, and live repository stats from the GitHub API.',
-    thumbnailUrl:
-      'https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?auto=format&fit=crop&w=1200&q=80',
+    thumbnailUrl: portfolioThumbnail,
+    thumbnailUrlMobile: portfolioThumbnailMobile,
     technologySlugs: ['nuxt', 'vue', 'typescript'],
     links: [
       {
