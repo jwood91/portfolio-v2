@@ -5,6 +5,11 @@ useHead({
   htmlAttrs: { lang: site.language },
   title: site.title,
   meta: [{ name: 'description', content: site.description }],
+  link: [
+    { rel: 'icon', href: site.icons.ico, sizes: '32x32' },
+    { rel: 'icon', href: site.icons.svg, type: 'image/svg+xml' },
+    { rel: 'apple-touch-icon', href: site.icons.appleTouch },
+  ],
 })
 
 // Runs as soon as the HTML has arrived, so scrolling before Vue starts never shows blank sections.
