@@ -109,15 +109,17 @@ Formatting is set in `client/.prettierrc`. In VS Code, install the Prettier exte
 
 ## Deployment
 
-The site is published as plain files on [Cloudflare Pages](https://developers.cloudflare.com/pages/), which rebuilds it on every push to `master`. Connect this repository as a Pages project with these settings:
+The site is published as plain files on [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/), which rebuilds it on every push to `master`. The hosting settings are in `client/wrangler.jsonc`.
+
+To set it up, create a Worker in the Cloudflare dashboard by importing this repository, with these settings:
 
 | Setting | Value |
 | --- | --- |
+| Project name | `portfolio-v2`, the same as `name` in `wrangler.jsonc` |
 | Production branch | `master` |
-| Framework preset | None |
 | Root directory | `client` |
 | Build command | `npm run generate` |
-| Build output directory | `dist` |
+| Deploy command | `npx wrangler deploy` |
 
 No environment variables are needed. The Node version is set in `client/.nvmrc`. The build includes the type check, so a type error stops the deploy and the current site stays live.
 

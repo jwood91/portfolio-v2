@@ -32,7 +32,7 @@ After pulling dependency changes, or if the packages break, rebuild with a fresh
 docker compose up -d --build --renew-anon-volumes
 ```
 
-The live site is published as plain files on Cloudflare Pages with `npm run generate`, so there is no server at runtime: do not add server routes or anything that needs one without changing the hosting. `client/Dockerfile` is for development and `client/Dockerfile.prod` is an alternative for hosting on a server. The production image must work without environment variables or files outside `client/`, and its health check requests `/`.
+The live site is published as plain files on Cloudflare Workers with `npm run generate` and `client/wrangler.jsonc`, so there is no server at runtime: do not add server routes or anything that needs one without changing the hosting. `client/Dockerfile` is for development and `client/Dockerfile.prod` is an alternative for hosting on a server. The production image must work without environment variables or files outside `client/`, and its health check requests `/`.
 
 Code style is set in `client/.prettierrc`. Prettier is not a dependency, so format through the editor extension or match the existing style by hand. There is no test runner or linter. Type checking is the only automated check, and `typeCheck: true` in `nuxt.config.ts` also runs it during dev and build.
 
