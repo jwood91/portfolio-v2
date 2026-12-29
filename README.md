@@ -2,6 +2,8 @@
 
 My personal portfolio: a fast, accessible single-page site covering my experience, skills and projects. It is built with Nuxt 4, Vue 3 and TypeScript.
 
+**[View the live site](https://josephwood.dev)**
+
 ![The top of the portfolio website](client/assets/images/portfolio-website.webp)
 
 ## Highlights

@@ -60,6 +60,11 @@ export const projects: Project[] = [
     technologySlugs: ['nuxt', 'vue', 'typescript'],
     links: [
       {
+        label: 'Live site',
+        url: 'https://josephwood.dev',
+        type: 'demo',
+      },
+      {
         label: 'GitHub Repository',
         url: 'https://github.com/jwood91/portfolio-v2',
         type: 'github',
