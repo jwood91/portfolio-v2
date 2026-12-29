@@ -1,0 +1,115 @@
+# Joe Wood: Developer Portfolio
+
+My personal portfolio: a fast, accessible single-page site covering my experience, skills and projects. It is built with Nuxt 4, Vue 3 and TypeScript.
+
+![The top of the portfolio website](client/assets/images/portfolio-website.webp)
+
+## Highlights
+
+- **Content kept apart from code.** All text, links and images live in typed data files, ready to be replaced by a CMS.
+- **Built for speed.** Pages are server-rendered, sections below the hero only run their JavaScript as you scroll near them, and animations stop when they are off screen.
+- **Accessible.** Full keyboard support, checked text contrast, a button to pause movement, and support for the reduced motion setting. The site has no axe-core violations.
+- **Live GitHub stats.** Project cards show stars, forks, issues and pull requests from the GitHub API.
+
+## Tech stack
+
+| Area | Technology |
+| --- | --- |
+| Framework | [Nuxt 4](https://nuxt.com), [Vue 3](https://vuejs.org) |
+| Language | TypeScript 6 in strict mode |
+| Styling | [Tailwind CSS 4](https://tailwindcss.com), [Nuxt UI 4](https://ui.nuxt.com) |
+| Icons | [Iconify](https://iconify.design), bundled at build time |
+| Build tool | Vite 8 |
+| Development | Docker Compose, Node 22 |
+
+## Getting started
+
+You need [Docker](https://docs.docker.com/get-docker/) with Docker Compose. You do not need Node on your own machine.
+
+```bash
+git clone https://github.com/jwood91/portfolio-v2.git
+cd portfolio-v2
+docker compose up -d
+```
+
+Open <http://localhost:3000>. The first start takes a few minutes while the packages install. Changes to the code show up in the browser automatically.
+
+## Commands
+
+Run these from the project root while the container is running.
+
+| Command | What it does |
+| --- | --- |
+| `docker compose up -d` | Start the development server |
+| `docker compose logs -f frontend` | Follow the server and type-check output |
+| `docker compose restart frontend` | Restart the server, needed after adding a new icon |
+| `docker compose exec frontend npx nuxt typecheck` | Check the types |
+| `docker compose exec frontend npm run build` | Create a production build in `client/.output` |
+| `docker compose down` | Stop the project |
+
+## Managing packages
+
+**Install packages inside the container, not on your own machine.** Some packages, such as esbuild, download a different version for each operating system. The container needs the Linux versions, so its packages are stored in a separate Docker volume. That is why `client/node_modules` looks empty on your machine.
+
+Add or remove a package:
+
+```bash
+docker compose exec frontend npm install <package>
+docker compose exec frontend npm uninstall <package>
+docker compose restart frontend
+```
+
+This also updates `package.json` and `package-lock.json`, so commit both.
+
+After pulling changes to those files, or if the packages stop working, rebuild with a fresh volume:
+
+```bash
+docker compose up -d --build --renew-anon-volumes
+```
+
+## Project structure
+
+The app is in `client/`. The root holds the Docker Compose setup.
+
+```text
+client/
+├── assets/         Global styles, design colours and images
+├── components/
+│   ├── animations/ Scroll reveal
+│   ├── content/    Project cards, experience accordion, skill badges
+│   ├── layout/     Header and navigation
+│   ├── sections/   One component for each section of the page
+│   └── ui/         Reusable buttons, cards, carousel and layout parts
+├── composables/    Shared logic, such as GitHub stats and on-screen detection
+├── data/           All site content
+├── layouts/        Page layout with the header and footer
+└── pages/          The home page
+```
+
+## Updating the content
+
+Edit the files in `client/data/`. The components do not need to change.
+
+| File | Content |
+| --- | --- |
+| `site.ts` | Page title, description and language |
+| `hero.ts` | Heading, animated words, buttons, background and technology strip |
+| `about.ts` | About text |
+| `experience.ts` | Job history |
+| `technologies.ts` | Skills, with their icons and colours |
+| `projects.ts` | Projects, links and screenshots |
+| `contact.ts` | Contact links |
+
+Projects and jobs refer to skills by their `slug` in `technologies.ts`. A slug that does not match is left out of the page without an error.
+
+## Code style
+
+Formatting is set in `client/.prettierrc`. In VS Code, install the Prettier extension and turn on **Format On Save**.
+
+## Deployment
+
+The production build is a Node server, started with `node .output/server/index.mjs` from `client/`. The included `Dockerfile` runs the development server only, so do not use it for a live site.
+
+## Planned
+
+- Connect a CMS to replace the files in `client/data/`

@@ -19,12 +19,17 @@ docker compose exec frontend npm run build          # production build
 docker compose exec frontend npx nuxt typecheck     # type check only
 ```
 
-To add or change a dependency, edit `client/package.json`, then recreate the `node_modules` volume and rebuild:
+To add or remove a dependency, run npm inside the container, which also updates `package-lock.json`:
 
 ```bash
-docker compose down -v
-docker compose build --no-cache
-docker compose up -d
+docker compose exec frontend npm install <package>
+docker compose restart frontend
+```
+
+After pulling dependency changes, or if the packages break, rebuild with a fresh `node_modules` volume:
+
+```bash
+docker compose up -d --build --renew-anon-volumes
 ```
 
 Code style is set in `client/.prettierrc`. Prettier is not a dependency, so format through the editor extension or match the existing style by hand. There is no test runner or linter. Type checking is the only automated check, and `typeCheck: true` in `nuxt.config.ts` also runs it during dev and build.
