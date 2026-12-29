@@ -73,15 +73,15 @@ const categories = computed(() => {
                 </h3>
                 <div class="bg-gradient-aurora h-[2px] w-16 rounded-full" />
               </div>
-              <div class="flex flex-wrap gap-3">
-                <SkillBadge
-                  v-for="item in category.items"
-                  :key="item.slug"
-                  :label="item.name"
-                  :icon="item.icon ?? undefined"
-                  :color="item.color ?? undefined"
-                />
-              </div>
+              <ul class="flex flex-wrap gap-3">
+                <li v-for="item in category.items" :key="item.slug" class="flex">
+                  <SkillBadge
+                    :label="item.name"
+                    :icon="item.icon ?? undefined"
+                    :color="item.color ?? undefined"
+                  />
+                </li>
+              </ul>
             </Card>
           </ScrollReveal>
         </div>

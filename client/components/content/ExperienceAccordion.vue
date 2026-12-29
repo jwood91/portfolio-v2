@@ -53,15 +53,15 @@ const yearsLabel = (years: number) => `${years} ${years === 1 ? 'year' : 'years'
 
         <p class="text-star-white leading-relaxed whitespace-pre-line">{{ item.text }}</p>
 
-        <div v-if="item.technologies.length > 0" class="flex flex-wrap gap-3">
-          <SkillBadge
-            v-for="tech in item.technologies"
-            :key="tech.slug"
-            :label="tech.name"
-            :icon="tech.icon"
-            :color="tech.color"
-          />
-        </div>
+        <ul
+          v-if="item.technologies.length > 0"
+          class="flex flex-wrap gap-3"
+          aria-label="Technologies used"
+        >
+          <li v-for="tech in item.technologies" :key="tech.slug" class="flex">
+            <SkillBadge :label="tech.name" :icon="tech.icon" :color="tech.color" />
+          </li>
+        </ul>
       </Card>
     </template>
   </UAccordion>

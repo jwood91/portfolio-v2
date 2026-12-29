@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
 
 // Each id matches the id of a section on the home page.
 const navLinks = [
@@ -19,6 +19,16 @@ const toggleMenu = () => {
 
 const closeMenu = () => {
   isOpen.value = false
+}
+
+const toggleRef = useTemplateRef<HTMLButtonElement>('toggleRef')
+
+// Move focus back to the button, as the focused link is about to be hidden.
+const closeMenuWithKeyboard = () => {
+  if (isOpen.value) {
+    closeMenu()
+    toggleRef.value?.focus()
+  }
 }
 
 const updateOnScroll = () => {
@@ -46,7 +56,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', updateOnScroll))
   <header
     class="border-star-gray/10 sticky top-0 z-100 h-16 border-b transition-colors duration-300"
     :class="isScrolled && !isOpen ? 'bg-space-deep/60 backdrop-blur-lg' : 'bg-space-deep'"
-    @keydown.esc="closeMenu"
+    @keydown.esc="closeMenuWithKeyboard"
   >
     <Container class="flex h-full items-center justify-between">
       <NuxtLink to="/" class="text-star-white text-xl font-bold" @click="closeMenu">
@@ -54,6 +64,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', updateOnScroll))
       </NuxtLink>
 
       <button
+        ref="toggleRef"
         type="button"
         class="-mr-2 flex h-11 w-11 cursor-pointer flex-col items-center justify-center gap-1.5 md:hidden"
         aria-label="Toggle menu"
@@ -77,6 +88,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', updateOnScroll))
 
       <nav
         id="site-nav"
+        aria-label="Main"
         class="bg-space-deep border-star-gray/10 absolute inset-x-0 top-full flex-col items-start gap-5 border-b px-4 py-6 sm:px-6 md:static md:flex md:flex-row md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0"
         :class="isOpen ? 'flex' : 'hidden'"
       >

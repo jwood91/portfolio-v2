@@ -42,6 +42,7 @@ const links = computed(() =>
                     class="text-star-gray group-hover:text-star-white text-sm break-words transition-colors duration-200"
                   >
                     {{ link.description }}
+                    <span v-if="link.isExternal" class="sr-only">(opens in a new tab)</span>
                   </p>
                 </div>
               </Card>

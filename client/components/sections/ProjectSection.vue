@@ -16,6 +16,7 @@ const projectCards = computed(() =>
       status: project.projectStatus,
       thumbnailUrl: project.thumbnailUrl,
       thumbnailUrlMobile: project.thumbnailUrlMobile,
+      thumbnailAlt: project.thumbnailAlt,
     }))
 )
 </script>

@@ -19,6 +19,8 @@ export interface Project {
   thumbnailUrl: string
   /** Optional version for phones, about 720px wide and 16:10, so it downloads faster */
   thumbnailUrlMobile?: string
+  /** What the image shows, for people who cannot see it. Leave out if it is only decorative. */
+  thumbnailAlt?: string
   technologySlugs: string[]
   links: ProjectLink[]
   startDate: string
@@ -54,6 +56,7 @@ export const projects: Project[] = [
       'My personal portfolio, built with Nuxt, Vue and TypeScript. It has reusable components, content driven by typed data files, and live repository stats from the GitHub API.',
     thumbnailUrl: portfolioThumbnail,
     thumbnailUrlMobile: portfolioThumbnailMobile,
+    thumbnailAlt: 'The top of the website, with a large heading over a dark photo of code',
     technologySlugs: ['nuxt', 'vue', 'typescript'],
     links: [
       {

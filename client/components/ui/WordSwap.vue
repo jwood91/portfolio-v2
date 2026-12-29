@@ -15,11 +15,14 @@ const props = withDefaults(
 )
 
 const text = ref(props.words[0] ?? '')
+const isMotionPaused = useMotionPaused()
 const elementRef = useTemplateRef<HTMLElement>('elementRef')
 
 let timer: ReturnType<typeof setTimeout> | undefined
 let index = 0
 let deleting = true
+let canAnimate = false
+let isInView = false
 let stopWatching: (() => void) | undefined
 
 function tick() {
@@ -40,6 +43,22 @@ function tick() {
   timer = setTimeout(tick, deleting ? props.holdMs : props.typeMs)
 }
 
+function start() {
+  clearTimeout(timer)
+  if (canAnimate && isInView && !isMotionPaused.value) {
+    timer = setTimeout(tick, props.holdMs)
+  }
+}
+
+watch(isMotionPaused, (paused) => {
+  if (paused) {
+    // Stop on a whole word rather than part of one.
+    text.value = props.words[index] ?? ''
+    deleting = true
+  }
+  start()
+})
+
 onMounted(() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (props.words.length < 2 || reduceMotion || !elementRef.value) {
@@ -47,11 +66,10 @@ onMounted(() => {
   }
 
   // Pause while off screen, then carry on from the same letter.
-  stopWatching = watchInView(elementRef.value, (isInView) => {
-    clearTimeout(timer)
-    if (isInView) {
-      timer = setTimeout(tick, props.holdMs)
-    }
+  canAnimate = true
+  stopWatching = watchInView(elementRef.value, (inView) => {
+    isInView = inView
+    start()
   })
 })
 
@@ -67,7 +85,7 @@ onBeforeUnmount(() => {
     <span class="sr-only">{{ words[0] }}</span>
     <span aria-hidden="true">
       <span class="text-fern">{{ text }}</span>
-      <span class="cursor motion-reduce:hidden" />
+      <span class="cursor motion-reduce:hidden" :class="{ 'cursor-paused': isMotionPaused }" />
     </span>
   </span>
 </template>
@@ -81,6 +99,11 @@ onBeforeUnmount(() => {
   vertical-align: -0.12em;
   background-color: var(--color-fern);
   animation: blink 1s step-end infinite;
+}
+
+/* Keeps its space, so the word does not shift */
+.cursor-paused {
+  visibility: hidden;
 }
 
 @keyframes blink {

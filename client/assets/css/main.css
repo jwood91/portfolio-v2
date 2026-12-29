@@ -7,7 +7,7 @@
   --color-space-void: #1a1a28;
   --color-pine: #0b4a3a;
   --color-forest: #15803d;
-  --color-moss: #5a9216;
+  --color-moss: #4a7a12;
   --color-fern: #22c55e;
   --color-mint: #86efac;
   --color-star-white: #f8fafc;
@@ -43,6 +43,11 @@
   body {
     background-color: var(--color-space-black);
     color: var(--color-star-white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-fern);
+    outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {

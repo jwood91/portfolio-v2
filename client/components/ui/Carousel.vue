@@ -1,16 +1,20 @@
 <script setup lang="ts">
-import { heroTechnologies } from '~/data/hero'
+import { hero, heroTechnologies } from '~/data/hero'
 
 const techStack = [...heroTechnologies].sort((a, b) => a.order - b.order)
 
 const rootRef = useTemplateRef<HTMLElement>('rootRef')
 const carouselRef = useTemplateRef('carouselRef')
 
+const isMotionPaused = useMotionPaused()
+
 let isInView = true
+let prefersReducedMotion = false
 let isPaused = false
 let stopWatching: (() => void) | undefined
 
 // Auto-scroll redraws on every frame, so only run it while the carousel is on screen.
+// It also stops for the hero's pause button and the reduced motion setting.
 // isPaused is only set here, so a carousel the visitor has stopped stays stopped.
 const syncAutoScroll = () => {
   const autoScroll = carouselRef.value?.emblaApi?.plugins().autoScroll
@@ -18,16 +22,22 @@ const syncAutoScroll = () => {
     return
   }
 
-  if (!isInView && autoScroll.isPlaying()) {
+  const canPlay = isInView && !isMotionPaused.value && !prefersReducedMotion
+
+  if (!canPlay && autoScroll.isPlaying()) {
     autoScroll.stop()
     isPaused = true
-  } else if (isInView && isPaused) {
+  } else if (canPlay && isPaused) {
     isPaused = false
     autoScroll.play(0)
   }
 }
 
+watch(isMotionPaused, syncAutoScroll)
+
 onMounted(() => {
+  prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
   if (!rootRef.value) {
     return
   }
@@ -52,6 +62,8 @@ onBeforeUnmount(() => stopWatching?.())
     <div class="w-full">
       <UCarousel
         ref="carouselRef"
+        :aria-label="hero.technologiesLabel"
+        class="focus-visible:outline-fern focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid"
         v-slot="{ item }"
         :items="techStack"
         loop

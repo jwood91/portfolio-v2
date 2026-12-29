@@ -2,10 +2,17 @@
 <!-- layouts/default.vue -->
 <template>
   <div class="layout-container">
-    <!-- Render your isolated component -->
+    <!-- Hidden until focused, so keyboard users can jump past the menu -->
+    <a
+      href="#main-content"
+      class="bg-space-deep text-star-white sr-only z-200 rounded-xl px-6 py-3 font-semibold focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Skip to main content
+    </a>
+
     <Header />
 
-    <main class="main-content">
+    <main id="main-content" class="main-content outline-none" tabindex="-1">
       <slot />
     </main>
 

@@ -16,6 +16,7 @@ const props = defineProps<{
   status?: Project['projectStatus']
   thumbnailUrl: string
   thumbnailUrlMobile?: string
+  thumbnailAlt?: string
 }>()
 
 const linkIconMap: Record<ProjectLink['type'], string> = {
@@ -149,7 +150,7 @@ watch(githubRepoPath, loadStats)
       />
       <img
         :src="props.thumbnailUrl"
-        :alt="props.title"
+        :alt="props.thumbnailAlt ?? ''"
         class="h-48 w-full rounded-xl object-cover object-top"
         loading="lazy"
       />
@@ -203,15 +204,15 @@ watch(githubRepoPath, loadStats)
       </div>
 
       <!-- Technologies -->
-      <div class="flex flex-wrap gap-2">
-        <SkillBadge
-          v-for="tech in props.technologies"
-          :key="tech.slug"
-          :label="tech.name"
-          :icon="tech.icon ?? undefined"
-          :color="tech.color ?? undefined"
-        />
-      </div>
+      <ul class="flex flex-wrap gap-2" aria-label="Technologies used">
+        <li v-for="tech in props.technologies" :key="tech.slug" class="flex">
+          <SkillBadge
+            :label="tech.name"
+            :icon="tech.icon ?? undefined"
+            :color="tech.color ?? undefined"
+          />
+        </li>
+      </ul>
 
       <!-- Project links -->
       <div class="mt-auto flex flex-wrap gap-4">
@@ -226,6 +227,7 @@ watch(githubRepoPath, loadStats)
           <Icon :name="linkIconMap[link.type]" class="h-4 w-4" aria-hidden="true" />
 
           {{ link.label }}
+          <span v-if="!link.url.startsWith('#')" class="sr-only">(opens in a new tab)</span>
         </a>
       </div>
     </div>

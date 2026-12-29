@@ -28,6 +28,8 @@ export interface HeroContent {
   /** Version for portrait phones, cropped to about 4:5 so it downloads faster */
   backgroundImageMobile: string
   actions: HeroAction[]
+  /** Read out by screen readers as the name of the scrolling technology strip */
+  technologiesLabel: string
 }
 
 export const hero: HeroContent = {
@@ -41,6 +43,7 @@ export const hero: HeroContent = {
     { label: 'Get in Touch', url: '#contact', variant: 'secondary', order: 1 },
     { label: 'View Projects', url: '#projects', variant: 'primary', order: 2 },
   ],
+  technologiesLabel: 'Technologies I work with',
 }
 
 export const heroTechnologies: HeroTechnology[] = [

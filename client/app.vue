@@ -1,4 +1,12 @@
 <script setup lang="ts">
+import { site } from '~/data/site'
+
+useHead({
+  htmlAttrs: { lang: site.language },
+  title: site.title,
+  meta: [{ name: 'description', content: site.description }],
+})
+
 // Runs as soon as the HTML has arrived, so scrolling before Vue starts never shows blank sections.
 // Works with components/animations/ScrollReveal.vue, and must use the same attributes and threshold.
 const revealScript = `(() => {
