@@ -1,3 +1,5 @@
+import crmThumbnail from '~/assets/images/crm-project-placeholder.webp'
+import crmThumbnailMobile from '~/assets/images/crm-project-placeholder-mobile.webp'
 import portfolioThumbnail from '~/assets/images/portfolio-website.webp'
 import portfolioThumbnailMobile from '~/assets/images/portfolio-website-mobile.webp'
 
@@ -57,7 +59,7 @@ export const projects: Project[] = [
     thumbnailUrl: portfolioThumbnail,
     thumbnailUrlMobile: portfolioThumbnailMobile,
     thumbnailAlt: 'The top of the website, with a large heading over a dark photo of code',
-    technologySlugs: ['nuxt', 'vue', 'typescript'],
+    technologySlugs: ['nuxt', 'vue', 'typescript', 'tailwindcss', 'docker', 'cloudflare'],
     links: [
       {
         label: 'Live site',
@@ -72,7 +74,38 @@ export const projects: Project[] = [
     ],
     startDate: '2026-01-01',
     endDate: null,
-    projectStatus: 'in_progress',
+    projectStatus: 'completed',
     order: 1,
+  },
+  {
+    title: 'CRM Project',
+    slug: 'crm-project',
+    shortDescription:
+      'A customer relationship management (CRM) app, built with Laravel, Inertia.js, Vue and TypeScript. It uses a MySQL database and runs in Docker. It is at an early stage, with login and a dashboard shell in place so far.',
+    // Placeholder images, to be replaced with screenshots of the app
+    thumbnailUrl: crmThumbnail,
+    thumbnailUrlMobile: crmThumbnailMobile,
+    thumbnailAlt: 'Placeholder image with the text: CRM, preview coming soon',
+    technologySlugs: [
+      'laravel',
+      'php',
+      'inertiajs',
+      'vue',
+      'typescript',
+      'tailwindcss',
+      'mysql',
+      'docker',
+    ],
+    links: [
+      {
+        label: 'GitHub Repository',
+        url: 'https://github.com/jwood91/crm-project',
+        type: 'github',
+      },
+    ],
+    startDate: '2026-12-29',
+    endDate: null,
+    projectStatus: 'in_progress',
+    order: 2,
   },
 ]

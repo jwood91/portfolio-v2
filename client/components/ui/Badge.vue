@@ -4,9 +4,12 @@ const props = withDefaults(
     label: string
     color?: string
     icon?: string
+    /** Leave out to keep the icon the same color as the text */
+    iconColor?: string
   }>(),
   {
     icon: undefined,
+    iconColor: undefined,
   }
 )
 </script>
@@ -20,7 +23,13 @@ const props = withDefaults(
       boxShadow: `0 0 12px ${props.color}33`,
     }"
   >
-    <Icon v-if="props.icon" :name="props.icon" class="h-4 w-4" aria-hidden="true" />
+    <Icon
+      v-if="props.icon"
+      :name="props.icon"
+      class="h-4 w-4"
+      :style="{ color: props.iconColor }"
+      aria-hidden="true"
+    />
     <span>{{ props.label }}</span>
   </span>
 </template>

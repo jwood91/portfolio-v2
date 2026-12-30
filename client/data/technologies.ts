@@ -114,6 +114,15 @@ export const technologies: Technology[] = [
     order: 3,
   },
   {
+    name: 'Tailwind CSS',
+    slug: 'tailwindcss',
+    category: 'framework',
+    icon: 'devicon:tailwindcss',
+    color: '#38bdf8',
+    proficiency: 'advanced',
+    order: 3,
+  },
+  {
     name: 'jQuery',
     slug: 'jquery',
     category: 'framework',
@@ -156,6 +165,15 @@ export const technologies: Technology[] = [
     icon: 'devicon:amazonwebservices',
     color: '#ff9900',
     proficiency: 'advanced',
+    order: 2,
+  },
+  {
+    name: 'Cloudflare',
+    slug: 'cloudflare',
+    category: 'cloud',
+    icon: 'devicon:cloudflare',
+    color: '#f38020',
+    proficiency: 'intermediate',
     order: 2,
   },
   {

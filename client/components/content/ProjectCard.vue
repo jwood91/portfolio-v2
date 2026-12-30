@@ -195,7 +195,13 @@ watch(githubRepoPath, loadStats)
             {{ props.title }}
           </h3>
 
-          <Badge v-if="props.status" :label="statusLabel" icon="mdi:circle" :color="statusColor" />
+          <Badge
+            v-if="props.status"
+            :label="statusLabel"
+            icon="mdi:circle"
+            :color="statusColor"
+            :icon-color="statusColor"
+          />
         </div>
 
         <p class="text-star-gray mt-2 text-sm leading-relaxed">
