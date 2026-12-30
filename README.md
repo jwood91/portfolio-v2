@@ -111,14 +111,14 @@ Formatting is set in `client/.prettierrc`. In VS Code, install the Prettier exte
 
 ## Deployment
 
-The site is published as plain files on [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/), which rebuilds it on every push to `master`. The hosting settings are in `client/wrangler.jsonc`.
+The site is published as plain files on [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/), which rebuilds it on every push to `main`. The hosting settings are in `client/wrangler.jsonc`.
 
 To set it up, create a Worker in the Cloudflare dashboard by importing this repository, with these settings:
 
 | Setting | Value |
 | --- | --- |
 | Project name | `portfolio-v2`, the same as `name` in `wrangler.jsonc` |
-| Production branch | `master` |
+| Production branch | `main` |
 | Root directory | `client` |
 | Build command | `npm run generate` |
 | Deploy command | `npx wrangler deploy` |
